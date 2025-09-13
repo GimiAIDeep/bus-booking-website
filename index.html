@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusBookingApp - India's No. 1 Bus Booking Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-bus"></i> BusBookingApp</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fas fa-ticket-alt"></i> Bus Tickets</a></li>
+                    <li><a href="#"><i class="fas fa-car"></i> rPool <span>New</span></a></li>
+                    <li><a href="#"><i class="fas fa-bus"></i> Bus Hire</a></li>
+                    <li><a href="#"><i class="fas fa-mountain"></i> Pilgrimages</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="login-btn"><i class="fas fa-user"></i> Login/Sign Up</button>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <h2>India's Largest Bus Ticket Booking Platform</h2>
+            <p>Trusted by over 25 million users</p>
+            <div class="search-box">
+                <div class="input-group">
+                    <label for="from-city"><i class="fas fa-map-marker-alt"></i> FROM</label>
+                    <input type="text" id="from-city" placeholder="Leaving from...">
+                    <div class="suggestions" id="from-suggestions"></div>
+                </div>
+                <div class="swap-icon" id="swap-cities">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="input-group">
+                    <label for="to-city"><i class="fas fa-map-marker-alt"></i> TO</label>
+                    <input type="text" id="to-city" placeholder="Going to...">
+                    <div class="suggestions" id="to-suggestions"></div>
+                </div>
+                <div class="input-group">
+                    <label for="date"><i class="fas fa-calendar-alt"></i> DATE</label>
+                    <input type="text" id="date" placeholder="Select date" readonly>
+                    <div class="calendar" id="calendar">
+                        <div class="calendar-header">
+                            <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <h3 id="current-month"></h3>
+                            <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div class="days" id="calendar-days"></div>
+                    </div>
+                </div>
+                <button class="search-btn" id="search-buses"><i class="fas fa-search"></i> Search Buses</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="offers">
+        <div class="container">
+            <h2>Exciting Offers</h2>
+            <div class="offers-container">
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80" alt="Offer 1">
+                    <div class="offer-content">
+                        <h3>Flat 20% Off</h3>
+                        <p>Get flat 20% off on your first booking with us. Use code: FIRST20</p>
+                        <button class="offer-btn">Grab Now</button>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Offer 2">
+                    <div class="offer-content">
+                        <h3>Cashback ₹100</h3>
+                        <p>Get ₹100 cashback on app bookings. Applicable on all routes.</p>
+                        <button class="offer-btn">Grab Now</button>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80" alt="Offer 3">
+                    <div class="offer-content">
+                        <h3>No Convenience Fee</h3>
+                        <p>Zero convenience fee on all bookings this month. Book now!</p>
+                        <button class="offer-btn">Grab Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bus Listings -->
+    <section class="bus-listings">
+        <div class="container">
+            <h2>Available Buses</h2>
+            <div class="bus-filters">
+                <button class="filter-btn active" data-filter="all">All Buses</button>
+                <button class="filter-btn" data-filter="ac">AC</button>
+                <button class="filter-btn" data-filter="non-ac">Non-AC</button>
+                <button class="filter-btn" data-filter="seater">Seater</button>
+                <button class="filter-btn" data-filter="sleeper">Sleeper</button>
+                <div class="sort-filter">
+                    <select id="sort-by">
+                        <option value="departure">Departure Time</option>
+                        <option value="arrival">Arrival Time</option>
+                        <option value="price-lh">Price: Low to High</option>
+                        <option value="price-hl">Price: High to Low</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </div>
+            </div>
+            <div class="bus-cards" id="bus-cards">
+                <!-- Bus cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Customer">
+                        <div class="reviewer-info">
+                            <h4>Rahul Sharma</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The booking process was very smooth and the bus arrived on time. The staff was helpful and the journey was comfortable. Will definitely use BusBookingApp again!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=688&q=80" alt="Customer">
+                        <div class="reviewer-info">
+                            <h4>Priya Patel</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"I travel frequently and BusBookingApp has made my life so much easier. The app is user-friendly and I always find great deals. Highly recommended!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=699&q=80" alt="Customer">
+                        <div class="reviewer-info">
+                            <h4>Amit Kumar</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The customer support team is very responsive and helped me when I had to change my travel plans. The buses are clean and well-maintained. Good service overall."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="app-download">
+        <div class="container">
+            <div class="app-content">
+                <h2>Book bus tickets with ease on the BusBookingApp</h2>
+                <p>Download the app for exclusive deals and easy booking</p>
+                <div class="app-buttons">
+                    <button class="app-btn">
+                        <i class="fab fa-google-play"></i>
+                        <span>GET IT ON<br><strong>Google Play</strong></span>
+                    </button>
+                    <button class="app-btn">
+                        <i class="fab fa-apple"></i>
+                        <span>DOWNLOAD ON THE<br><strong>App Store</strong></span>
+                    </button>
+                </div>
+            </div>
+            <div class="app-image">
+                <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1075&q=80" alt="BusBookingApp Mobile App">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About BusBookingApp</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Info</h3>
+                    <ul>
+                        <li><a href="terms.html">T&C</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Global Sites</h3>
+                    <ul>
+                        <li><a href="#">India</a></li>
+                        <li><a href="#">Singapore</a></li>
+                        <li><a href="#">Malaysia</a></li>
+                        <li><a href="#">Indonesia</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="newsletter">
+                        <h4>Subscribe to our newsletter</h4>
+                        <div class="newsletter-input">
+                            <input type="email" placeholder="Your email address">
+                            <button><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BusBookingApp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login/Sign Up</h2>
+            <div class="modal-body">
+                <input type="text" placeholder="Email or Mobile Number">
+                <button class="continue-btn">Continue</button>
+                <div class="divider">or</div>
+                <button class="social-login"><i class="fab fa-google"></i> Continue with Google</button>
+                <button class="social-login"><i class="fab fa-facebook"></i> Continue with Facebook</button>
+                <p class="terms-text">By continuing, you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
